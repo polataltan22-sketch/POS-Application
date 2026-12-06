@@ -10,6 +10,5 @@ namespace POS_System
         public string Category { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
         public int Price { get; set; }
-        public int Stock { get; set; }
     }
 }

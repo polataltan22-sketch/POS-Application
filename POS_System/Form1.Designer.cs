@@ -1,6 +1,6 @@
 ﻿namespace POS_System
 {
-    partial class Form1
+    partial class POS
     {
         /// <summary>
         ///  Required designer variable.
@@ -29,14 +29,13 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(POS));
             ımageList1 = new ImageList(components);
             food = new Button();
-            drink = new Button();
-            v_f = new Button();
-            clothing = new Button();
-            electronics = new Button();
-            crockery = new Button();
+            beverage = new Button();
+            soup = new Button();
+            dessert = new Button();
+            panel = new FlowLayoutPanel();
             SuspendLayout();
             // 
             // ımageList1
@@ -48,7 +47,7 @@
             // food
             // 
             food.BackColor = SystemColors.Highlight;
-            food.Font = new Font("Segoe UI", 12F);
+            food.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             food.Location = new Point(10, 10);
             food.Name = "food";
             food.Size = new Size(300, 200);
@@ -57,81 +56,67 @@
             food.UseVisualStyleBackColor = false;
             food.Click += food_Click;
             // 
-            // drink
+            // beverage
             // 
-            drink.BackColor = SystemColors.Highlight;
-            drink.Font = new Font("Segoe UI", 12F);
-            drink.Location = new Point(310, 10);
-            drink.Name = "drink";
-            drink.Size = new Size(300, 200);
-            drink.TabIndex = 0;
-            drink.Text = "Drink";
-            drink.UseVisualStyleBackColor = false;
-            drink.Click += drink_Click;
+            beverage.BackColor = SystemColors.Highlight;
+            beverage.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            beverage.Location = new Point(310, 10);
+            beverage.Name = "beverage";
+            beverage.Size = new Size(300, 200);
+            beverage.TabIndex = 0;
+            beverage.Text = "Beverages";
+            beverage.UseVisualStyleBackColor = false;
+            beverage.Click += beverage_Click;
             // 
-            // v_f
+            // soup
             // 
-            v_f.BackColor = SystemColors.Highlight;
-            v_f.Font = new Font("Segoe UI", 12F);
-            v_f.Location = new Point(10, 210);
-            v_f.Name = "v_f";
-            v_f.Size = new Size(300, 200);
-            v_f.TabIndex = 0;
-            v_f.Text = "Vegetables and Fruits";
-            v_f.UseVisualStyleBackColor = false;
-            v_f.Click += v_f_Click;
+            soup.BackColor = SystemColors.Highlight;
+            soup.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            soup.Location = new Point(10, 210);
+            soup.Name = "soup";
+            soup.Size = new Size(300, 200);
+            soup.TabIndex = 0;
+            soup.Text = "Soup";
+            soup.UseVisualStyleBackColor = false;
+            soup.Click += soup_Click;
             // 
-            // clothing
+            // dessert
             // 
-            clothing.BackColor = SystemColors.Highlight;
-            clothing.Font = new Font("Segoe UI", 12F);
-            clothing.Location = new Point(310, 210);
-            clothing.Name = "clothing";
-            clothing.Size = new Size(300, 200);
-            clothing.TabIndex = 0;
-            clothing.Text = "Clothing";
-            clothing.UseVisualStyleBackColor = false;
-            clothing.Click += clothing_Click;
+            dessert.BackColor = SystemColors.Highlight;
+            dessert.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            dessert.Location = new Point(310, 210);
+            dessert.Name = "dessert";
+            dessert.Size = new Size(300, 200);
+            dessert.TabIndex = 0;
+            dessert.Text = "Desserts";
+            dessert.UseVisualStyleBackColor = false;
+            dessert.Click += dessert_Click;
             // 
-            // electronics
+            // panel
             // 
-            electronics.BackColor = SystemColors.Highlight;
-            electronics.Font = new Font("Segoe UI", 12F);
-            electronics.Location = new Point(10, 410);
-            electronics.Name = "electronics";
-            electronics.Size = new Size(300, 200);
-            electronics.TabIndex = 0;
-            electronics.Text = "Electronics";
-            electronics.UseVisualStyleBackColor = false;
-            electronics.Click += electronics_Click;
+            panel.BorderStyle = BorderStyle.Fixed3D;
+            panel.FlowDirection = FlowDirection.RightToLeft;
+            panel.Font = new Font("Bahnschrift Condensed", 9F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            panel.ForeColor = Color.BlueViolet;
+            panel.Location = new Point(10, 415);
+            panel.Name = "panel";
+            panel.Size = new Size(600, 200);
+            panel.TabIndex = 1;
             // 
-            // crockery
-            // 
-            crockery.BackColor = SystemColors.Highlight;
-            crockery.Font = new Font("Segoe UI", 12F);
-            crockery.Location = new Point(310, 410);
-            crockery.Name = "crockery";
-            crockery.Size = new Size(300, 200);
-            crockery.TabIndex = 0;
-            crockery.Text = "Crockery";
-            crockery.UseVisualStyleBackColor = false;
-            crockery.Click += crockery_Click;
-            // 
-            // Form1
+            // POS
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             BackgroundImageLayout = ImageLayout.None;
-            ClientSize = new Size(1898, 1024);
-            Controls.Add(crockery);
-            Controls.Add(clothing);
-            Controls.Add(electronics);
-            Controls.Add(drink);
-            Controls.Add(v_f);
+            ClientSize = new Size(1149, 633);
+            Controls.Add(panel);
+            Controls.Add(dessert);
+            Controls.Add(beverage);
+            Controls.Add(soup);
             Controls.Add(food);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "Form1";
+            Name = "POS";
             Text = "POS";
             Load += Form1_Load;
             ResumeLayout(false);
@@ -141,10 +126,9 @@
 
         private ImageList ımageList1;
         private Button food;
-        private Button drink;
-        private Button v_f;
-        private Button clothing;
-        private Button electronics;
-        private Button crockery;
+        private Button beverage;
+        private Button soup;
+        private Button dessert;
+        private FlowLayoutPanel panel;
     }
 }

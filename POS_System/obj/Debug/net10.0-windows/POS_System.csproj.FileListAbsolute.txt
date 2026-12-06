@@ -21,7 +21,6 @@ C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\bin\Debug\net10
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\bin\Debug\net10.0-windows\POS_System.runtimeconfig.json
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\bin\Debug\net10.0-windows\POS_System.dll
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\bin\Debug\net10.0-windows\POS_System.pdb
-C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.Form1.resources
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.Properties.Resources.resources
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.csproj.GenerateResource.cache
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.GeneratedMSBuildEditorConfig.editorconfig
@@ -34,3 +33,5 @@ C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.genruntimeconfig.cache
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\ref\POS_System.dll
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.csproj.Up2Date
+C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.sourcelink.json
+C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.POS.resources
