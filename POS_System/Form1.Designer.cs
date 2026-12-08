@@ -28,21 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(POS));
-            ımageList1 = new ImageList(components);
             food = new Button();
             beverage = new Button();
             soup = new Button();
             dessert = new Button();
             panel = new FlowLayoutPanel();
+            dataGridView1 = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
-            // 
-            // ımageList1
-            // 
-            ımageList1.ColorDepth = ColorDepth.Depth32Bit;
-            ımageList1.ImageSize = new Size(16, 16);
-            ımageList1.TransparentColor = Color.Transparent;
             // 
             // food
             // 
@@ -94,14 +88,30 @@
             // 
             // panel
             // 
+            panel.AutoScroll = true;
             panel.BorderStyle = BorderStyle.Fixed3D;
             panel.FlowDirection = FlowDirection.RightToLeft;
             panel.Font = new Font("Bahnschrift Condensed", 9F, FontStyle.Regular, GraphicsUnit.Point, 162);
             panel.ForeColor = Color.BlueViolet;
             panel.Location = new Point(10, 415);
             panel.Name = "panel";
-            panel.Size = new Size(600, 200);
+            panel.Size = new Size(600, 285);
             panel.TabIndex = 1;
+            panel.WrapContents = false;
+            panel.Paint += panel_Paint;
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.BackgroundColor = SystemColors.Control;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Location = new Point(616, 10);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersWidth = 62;
+            dataGridView1.Size = new Size(716, 690);
+            dataGridView1.TabIndex = 2;
             // 
             // POS
             // 
@@ -109,7 +119,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             BackgroundImageLayout = ImageLayout.None;
-            ClientSize = new Size(1149, 633);
+            ClientSize = new Size(1344, 712);
+            Controls.Add(dataGridView1);
             Controls.Add(panel);
             Controls.Add(dessert);
             Controls.Add(beverage);
@@ -119,16 +130,16 @@
             Name = "POS";
             Text = "POS";
             Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
-
-        private ImageList ımageList1;
         private Button food;
         private Button beverage;
         private Button soup;
         private Button dessert;
         private FlowLayoutPanel panel;
+        private DataGridView dataGridView1;
     }
 }
