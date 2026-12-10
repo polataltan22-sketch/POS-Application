@@ -35,3 +35,4 @@ C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.csproj.Up2Date
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.sourcelink.json
 C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\obj\Debug\net10.0-windows\POS_System.POS.resources
+C:\Users\Polat Altan\Documents\GitHub\POS Application\POS_System\bin\Debug\net10.0-windows\POS_System.runtimeconfig.dev.json

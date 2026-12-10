@@ -43,7 +43,8 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T21:02:50.495Z",
-              "IsPinned": true
+              "IsPinned": true,
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -53,11 +54,12 @@
               "RelativeDocumentMoniker": "POS_System\\Sale.cs",
               "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Sale.cs",
               "RelativeToolTip": "POS_System\\Sale.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAwAAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAsAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T21:08:48.67Z",
               "IsPinned": true,
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -67,11 +69,12 @@
               "RelativeDocumentMoniker": "POS_System\\Form1.cs",
               "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Form1.cs",
               "RelativeToolTip": "POS_System\\Form1.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAAwEoAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAqwFABAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T21:05:01.067Z",
               "IsPinned": true,
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -84,7 +87,8 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-05T21:10:51.226Z",
               "IsPinned": true,
-              "EditorCaption": " [Design]"
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -94,11 +98,12 @@
               "RelativeDocumentMoniker": "POS_System\\Form1.Designer.cs",
               "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Form1.Designer.cs",
               "RelativeToolTip": "POS_System\\Form1.Designer.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAQwFsAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAAAIIAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-05T21:19:53.621Z",
               "IsPinned": true,
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

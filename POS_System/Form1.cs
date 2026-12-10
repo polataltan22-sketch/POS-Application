@@ -4,7 +4,7 @@ namespace POS_System
 {
     public partial class POS : Form
     {
-        Sale sale = new Sale();
+        List<Sale> sale = new List<Sale>();
         List<Product> products = new List<Product>();
         public POS()
         {
@@ -12,8 +12,9 @@ namespace POS_System
         }
         private void Form1_Load(object sender, EventArgs e)
         {
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.MultiSelect = false;
+
+            datag.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            datag.MultiSelect = false;
             panel.FlowDirection = FlowDirection.LeftToRight;
 
             products.Add(new Product { ID = 1, Category = "Food", Name = "Lahmacun", Price = 6 });
@@ -45,24 +46,118 @@ namespace POS_System
             products.Add(new Product { ID = 24, Category = "Desserts", Name = "Cheesecake", Price = 9 });
             products.Add(new Product { ID = 25, Category = "Desserts", Name = "Pudding", Price = 6 });
         }
+        private void ShowSales()
+        {
+            datag.DataSource = null;
+            datag.DataSource = sale;
+        }
         private void FoodButton_Click(object sender, EventArgs e)
         {
-            foreach (Product p in products)
+            Button btn = sender as Button;
+            Product p = btn.Tag as Product;
+
+            bool found = false;
+
+            foreach (Sale s in sale)
             {
-                sale.Total = sale.Quantity * p.Price;
+                if (s.OrderedProduct == p.Name)
+                {
+                    s.Quantity += 1;
+                    s.Total = s.Quantity * p.Price;
+                    found = true;
+                    break;
+                }
             }
+            if (!found)
+            {
+                Sale newSale = new Sale();
+                newSale.OrderedProduct = p.Name;
+                newSale.Quantity = 1;
+                newSale.Total = p.Price;
+                sale.Add(newSale);
+            }
+            ShowSales();
         }
         private void BeveragesButton_Click(object sender, EventArgs e)
         {
+            Button btn = sender as Button;
+            Product p = btn.Tag as Product;
 
+            bool found = false;
+
+            foreach (Sale s in sale)
+            {
+                if (s.OrderedProduct == p.Name)
+                {
+                    s.Quantity += 1;
+                    s.Total = s.Quantity * p.Price;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                Sale newSale = new Sale();
+                newSale.OrderedProduct = p.Name;
+                newSale.Quantity = 1;
+                newSale.Total = p.Price;
+                sale.Add(newSale);
+            }
+            ShowSales();
         }
         private void SoupButton_Click(object sender, EventArgs e)
         {
+            Button btn = sender as Button;
+            Product p = btn.Tag as Product;
 
+            bool found = false;
+
+            foreach (Sale s in sale)
+            {
+                if (s.OrderedProduct == p.Name)
+                {
+                    s.Quantity += 1;
+                    s.Total = s.Quantity * p.Price;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                Sale newSale = new Sale();
+                newSale.OrderedProduct = p.Name;
+                newSale.Quantity = 1;
+                newSale.Total = p.Price;
+                sale.Add(newSale);
+            }
+            ShowSales();
         }
         private void DessertButton_Click(object sender, EventArgs e)
         {
+            Button btn = sender as Button;
+            Product p = btn.Tag as Product;
 
+            bool found = false;
+
+            foreach (Sale s in sale)
+            {
+                if (s.OrderedProduct == p.Name)
+                {
+                    s.Quantity += 1;
+                    s.Total = s.Quantity * p.Price;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                Sale newSale = new Sale();
+                newSale.OrderedProduct = p.Name;
+                newSale.Quantity = 1;
+                newSale.Total = p.Price;
+                sale.Add(newSale);
+            }
+            ShowSales();
         }
         private void food_Click(object sender, EventArgs e)
         {
@@ -70,13 +165,13 @@ namespace POS_System
             panel.FlowDirection = FlowDirection.LeftToRight;
             foreach (Product p in products)
             {
-                if (p.Category == "Food")
+                if (p.Category.Equals("Food"))
                 {
                     Button food = new Button
                     {
                         Text = $"{p.Name} - ${p.Price}",
                         Width = 200,
-                        Height = 200,
+                        Height = 249,
                         Tag = p
                     };
                     food.Click += FoodButton_Click;
@@ -92,13 +187,13 @@ namespace POS_System
             panel.FlowDirection = FlowDirection.LeftToRight;
             foreach (Product p in products)
             {
-                if (p.Category == "Beverages")
+                if (p.Category.Equals("Beverages"))
                 {
                     Button bvg = new Button
                     {
                         Text = $"{p.Name} - ${p.Price}",
                         Width = 200,
-                        Height = 200,
+                        Height = 249,
                         Tag = p
                     };
                     bvg.Click += BeveragesButton_Click;
@@ -114,13 +209,13 @@ namespace POS_System
             panel.FlowDirection = FlowDirection.LeftToRight;
             foreach (Product p in products)
             {
-                if (p.Category == "Soup")
+                if (p.Category.Equals("Soup"))
                 {
                     Button sp = new Button
                     {
                         Text = $"{p.Name} - ${p.Price}",
                         Width = 200,
-                        Height = 200,
+                        Height = 249,
                         Tag = p
                     };
                     sp.Click += SoupButton_Click;
@@ -136,13 +231,13 @@ namespace POS_System
             panel.FlowDirection = FlowDirection.LeftToRight;
             foreach (Product p in products)
             {
-                if (p.Category == "Desserts")
+                if (p.Category.Equals("Desserts"))
                 {
                     Button dst = new Button
                     {
                         Text = $"{p.Name} - ${p.Price}",
                         Width = 200,
-                        Height = 200,
+                        Height = 249,
                         Tag = p
                     };
                     dst.Click += DessertButton_Click;
@@ -235,6 +330,11 @@ namespace POS_System
         private void panel_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void datag_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            
         }
     }
 }

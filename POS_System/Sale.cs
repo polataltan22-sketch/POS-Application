@@ -7,9 +7,8 @@ namespace POS_System
 {
     public class Sale
     {
-        Product product = new Product();
         public int Quantity { get; set; }
-        public string PaymentMethod { get; set; } = string.Empty;
+        public string OrderedProduct { get; set; } = string.Empty;
         public int Total { get; set; }
     }
 }
