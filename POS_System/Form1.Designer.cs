@@ -42,6 +42,12 @@
             orderedProductDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             totalDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             saleBindingSource = new BindingSource(components);
+            add = new Button();
+            remove = new Button();
+            finish = new Button();
+            name = new TextBox();
+            lineTotal = new TextBox();
+            label = new Label();
             ((System.ComponentModel.ISupportInitialize)datag).BeginInit();
             ((System.ComponentModel.ISupportInitialize)saleBindingSource).BeginInit();
             SuspendLayout();
@@ -49,10 +55,12 @@
             // food
             // 
             food.BackColor = SystemColors.Highlight;
+            food.BackgroundImageLayout = ImageLayout.None;
+            food.Cursor = Cursors.Hand;
             food.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            food.Location = new Point(10, 10);
+            food.Location = new Point(12, 20);
             food.Name = "food";
-            food.Size = new Size(300, 200);
+            food.Size = new Size(380, 230);
             food.TabIndex = 0;
             food.Text = "Food";
             food.UseVisualStyleBackColor = false;
@@ -61,10 +69,11 @@
             // beverage
             // 
             beverage.BackColor = SystemColors.Highlight;
+            beverage.Cursor = Cursors.Hand;
             beverage.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            beverage.Location = new Point(310, 10);
+            beverage.Location = new Point(419, 20);
             beverage.Name = "beverage";
-            beverage.Size = new Size(300, 200);
+            beverage.Size = new Size(380, 230);
             beverage.TabIndex = 0;
             beverage.Text = "Beverages";
             beverage.UseVisualStyleBackColor = false;
@@ -73,10 +82,11 @@
             // soup
             // 
             soup.BackColor = SystemColors.Highlight;
+            soup.Cursor = Cursors.Hand;
             soup.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            soup.Location = new Point(10, 210);
+            soup.Location = new Point(12, 265);
             soup.Name = "soup";
-            soup.Size = new Size(300, 200);
+            soup.Size = new Size(380, 230);
             soup.TabIndex = 0;
             soup.Text = "Soup";
             soup.UseVisualStyleBackColor = false;
@@ -85,10 +95,11 @@
             // dessert
             // 
             dessert.BackColor = SystemColors.Highlight;
+            dessert.Cursor = Cursors.Hand;
             dessert.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            dessert.Location = new Point(310, 210);
+            dessert.Location = new Point(419, 265);
             dessert.Name = "dessert";
-            dessert.Size = new Size(300, 200);
+            dessert.Size = new Size(380, 230);
             dessert.TabIndex = 0;
             dessert.Text = "Desserts";
             dessert.UseVisualStyleBackColor = false;
@@ -97,13 +108,14 @@
             // panel
             // 
             panel.AutoScroll = true;
+            panel.BackColor = SystemColors.Control;
             panel.BorderStyle = BorderStyle.Fixed3D;
             panel.FlowDirection = FlowDirection.RightToLeft;
-            panel.Font = new Font("Bahnschrift Condensed", 9F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            panel.ForeColor = Color.BlueViolet;
-            panel.Location = new Point(10, 415);
+            panel.Font = new Font("Bahnschrift Condensed", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            panel.ForeColor = Color.Blue;
+            panel.Location = new Point(12, 514);
             panel.Name = "panel";
-            panel.Size = new Size(600, 285);
+            panel.Size = new Size(786, 285);
             panel.TabIndex = 1;
             panel.WrapContents = false;
             panel.Paint += panel_Paint;
@@ -112,9 +124,13 @@
             // 
             datag.AllowUserToAddRows = false;
             datag.AllowUserToDeleteRows = false;
+            datag.AllowUserToResizeColumns = false;
+            datag.AllowUserToResizeRows = false;
             datag.AutoGenerateColumns = false;
             datag.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             datag.BackgroundColor = SystemColors.Control;
+            datag.BorderStyle = BorderStyle.Fixed3D;
+            datag.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = SystemColors.Control;
             dataGridViewCellStyle1.Font = new Font("Bahnschrift Condensed", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
@@ -134,12 +150,12 @@
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             datag.DefaultCellStyle = dataGridViewCellStyle2;
-            datag.Location = new Point(616, 10);
+            datag.Location = new Point(820, 20);
             datag.Name = "datag";
             datag.ReadOnly = true;
             datag.RowHeadersVisible = false;
             datag.RowHeadersWidth = 62;
-            datag.Size = new Size(716, 478);
+            datag.Size = new Size(750, 337);
             datag.TabIndex = 2;
             datag.CellContentClick += datag_CellContentClick;
             // 
@@ -154,7 +170,7 @@
             // orderedProductDataGridViewTextBoxColumn
             // 
             orderedProductDataGridViewTextBoxColumn.DataPropertyName = "OrderedProduct";
-            orderedProductDataGridViewTextBoxColumn.HeaderText = "OrderedProduct";
+            orderedProductDataGridViewTextBoxColumn.HeaderText = "Ordered Product";
             orderedProductDataGridViewTextBoxColumn.MinimumWidth = 8;
             orderedProductDataGridViewTextBoxColumn.Name = "orderedProductDataGridViewTextBoxColumn";
             orderedProductDataGridViewTextBoxColumn.ReadOnly = true;
@@ -162,7 +178,7 @@
             // totalDataGridViewTextBoxColumn
             // 
             totalDataGridViewTextBoxColumn.DataPropertyName = "Total";
-            totalDataGridViewTextBoxColumn.HeaderText = "Total";
+            totalDataGridViewTextBoxColumn.HeaderText = "Total Price ($)";
             totalDataGridViewTextBoxColumn.MinimumWidth = 8;
             totalDataGridViewTextBoxColumn.Name = "totalDataGridViewTextBoxColumn";
             totalDataGridViewTextBoxColumn.ReadOnly = true;
@@ -171,13 +187,92 @@
             // 
             saleBindingSource.DataSource = typeof(Sale);
             // 
+            // add
+            // 
+            add.BackColor = Color.FromArgb(192, 0, 0);
+            add.Cursor = Cursors.Hand;
+            add.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            add.Location = new Point(820, 514);
+            add.Name = "add";
+            add.Size = new Size(365, 130);
+            add.TabIndex = 3;
+            add.Text = "+";
+            add.UseVisualStyleBackColor = false;
+            add.Click += add_Click;
+            // 
+            // remove
+            // 
+            remove.BackColor = Color.FromArgb(192, 0, 0);
+            remove.Cursor = Cursors.Hand;
+            remove.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            remove.Location = new Point(1205, 514);
+            remove.Name = "remove";
+            remove.Size = new Size(365, 130);
+            remove.TabIndex = 3;
+            remove.Text = "-";
+            remove.UseVisualStyleBackColor = false;
+            remove.Click += remove_Click;
+            // 
+            // finish
+            // 
+            finish.BackColor = Color.FromArgb(192, 0, 0);
+            finish.Cursor = Cursors.Hand;
+            finish.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            finish.Location = new Point(820, 652);
+            finish.Name = "finish";
+            finish.Size = new Size(750, 147);
+            finish.TabIndex = 4;
+            finish.Text = "Finish";
+            finish.UseVisualStyleBackColor = false;
+            finish.Click += finish_Click;
+            // 
+            // name
+            // 
+            name.BorderStyle = BorderStyle.FixedSingle;
+            name.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            name.Location = new Point(820, 449);
+            name.Name = "name";
+            name.PlaceholderText = "Enter customer name...";
+            name.Size = new Size(750, 46);
+            name.TabIndex = 5;
+            // 
+            // lineTotal
+            // 
+            lineTotal.BackColor = SystemColors.Info;
+            lineTotal.BorderStyle = BorderStyle.FixedSingle;
+            lineTotal.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            lineTotal.Location = new Point(1227, 380);
+            lineTotal.Name = "lineTotal";
+            lineTotal.ReadOnly = true;
+            lineTotal.Size = new Size(155, 46);
+            lineTotal.TabIndex = 6;
+            lineTotal.TextChanged += lineTotal_TextChanged;
+            // 
+            // label
+            // 
+            label.AutoSize = true;
+            label.BackColor = SystemColors.Info;
+            label.Font = new Font("Bahnschrift Condensed", 19F);
+            label.Location = new Point(1017, 380);
+            label.Name = "label";
+            label.Size = new Size(146, 46);
+            label.TabIndex = 7;
+            label.Text = "Line Total:";
+            // 
             // POS
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.None;
-            ClientSize = new Size(1344, 712);
+            ClientSize = new Size(1578, 844);
+            Controls.Add(label);
+            Controls.Add(lineTotal);
+            Controls.Add(name);
+            Controls.Add(finish);
+            Controls.Add(remove);
+            Controls.Add(add);
             Controls.Add(datag);
             Controls.Add(panel);
             Controls.Add(dessert);
@@ -185,12 +280,16 @@
             Controls.Add(soup);
             Controls.Add(food);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
+            MaximumSize = new Size(1600, 900);
+            MinimumSize = new Size(1600, 900);
             Name = "POS";
             Text = "POS";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)datag).EndInit();
             ((System.ComponentModel.ISupportInitialize)saleBindingSource).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -204,5 +303,11 @@
         private DataGridViewTextBoxColumn orderedProductDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn totalDataGridViewTextBoxColumn;
         private BindingSource saleBindingSource;
+        private Button add;
+        private Button remove;
+        private Button finish;
+        private TextBox name;
+        private TextBox lineTotal;
+        private Label label;
     }
 }
