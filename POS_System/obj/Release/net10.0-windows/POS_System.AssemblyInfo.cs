@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("POS_System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da8f4a57e8a6262b1b4becd3f3ed4d004a3be029")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+784fe0dc7d04954ec255f581d326440fd5965b7e")]
 [assembly: System.Reflection.AssemblyProductAttribute("POS_System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("POS_System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

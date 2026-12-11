@@ -5,6 +5,7 @@ namespace POS_System
 {
     public partial class POS : Form
     {
+        List<LineTotal> li = new List<LineTotal>();
         List<Sale> sale = new List<Sale>();
         List<Product> products = new List<Product>();
         public POS()
@@ -52,6 +53,10 @@ namespace POS_System
             products.Add(new Product { ID = 29, Category = "Desserts", Name = "Cheesecake", Price = 9 });
             products.Add(new Product { ID = 30, Category = "Desserts", Name = "Pudding", Price = 6 });
         }
+        private void LineTotal(string ttl)
+        {
+            lineTotal.Text = ttl;
+        }
         private void ShowSales()
         {
             datag.DataSource = null;
@@ -61,6 +66,7 @@ namespace POS_System
         {
             Button btn = sender as Button;
             Product p = btn.Tag as Product;
+            LineTotal l = new LineTotal();
 
             bool found = false;
 
@@ -70,15 +76,20 @@ namespace POS_System
                 {
                     s.Quantity += 1;
                     s.Total = s.Quantity * p.Price;
-                    if(s.Quantity == 6)
+                    if (s.Quantity == 6)
                     {
-                        MessageBox.Show("One customer can't order more than 5 identical items.");
+                        string MessageBody = "One customer can't order more than 5 identical items.";
+                        string windowTitle = "Warning!";
+                        MessageBox.Show(MessageBody,windowTitle);
                         s.Quantity = 5;
                         s.Total = s.Quantity * p.Price;
                     }
+                    l.Linetotal += s.Total;
+                    LineTotal($"{l.Linetotal} $");
                     found = true;
                     break;
                 }
+                l.Linetotal += s.Total;
             }
             if (!found)
             {
@@ -86,6 +97,8 @@ namespace POS_System
                 s.OrderedProduct = p.Name;
                 s.Quantity = 1;
                 s.Total = p.Price;
+                l.Linetotal += s.Total;
+                LineTotal($"{l.Linetotal} $");
                 sale.Add(s);
             }
 
@@ -101,7 +114,7 @@ namespace POS_System
                 {
                     Button food = new Button
                     {
-                        Text = $"{p.Name} - ${p.Price}",
+                        Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
                         Width = 200,
                         Height = 249,
                         Tag = p
@@ -123,7 +136,7 @@ namespace POS_System
                 {
                     Button bvg = new Button
                     {
-                        Text = $"{p.Name} - ${p.Price}",
+                        Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
                         Width = 200,
                         Height = 249,
                         Tag = p,
@@ -145,7 +158,7 @@ namespace POS_System
                 {
                     Button sp = new Button
                     {
-                        Text = $"{p.Name} - ${p.Price}",
+                        Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
                         Width = 200,
                         Height = 249,
                         Tag = p
@@ -167,7 +180,7 @@ namespace POS_System
                 {
                     Button dst = new Button
                     {
-                        Text = $"{p.Name} - ${p.Price}",
+                        Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
                         Width = 200,
                         Height = 249,
                         Tag = p
@@ -192,11 +205,12 @@ namespace POS_System
 
         private void lineTotal_TextChanged(object sender, EventArgs e)
         {
-
+            
         }
 
         private void add_Click(object sender, EventArgs e)
         {
+            LineTotal l = new LineTotal();
             if (datag.CurrentRow == null)
             {
                 return;
@@ -208,13 +222,17 @@ namespace POS_System
                 {
                     s.Quantity += 1;
                     s.Total = s.Quantity * p.Price;
+                    l.Linetotal += s.Total;
+                    LineTotal($"{l.Linetotal} $");
                     ShowSales();
                     break;
-                }
-                else if(s.Quantity == 5)
+                }else if (s.Quantity == 5)
                 {
-                    MessageBox.Show("One customer can't order more than 5 identical items.");
+                    string MessageBody = "One customer can't order more than 5 identical items.";
+                    string windowTitle = "Warning!";
+                    MessageBox.Show(MessageBody, windowTitle);
                     s.Quantity = 5;
+                    s.Total = s.Quantity * p.Price;
                     break;
                 }
             }
@@ -222,6 +240,7 @@ namespace POS_System
 
         private void remove_Click(object sender, EventArgs e)
         {
+            LineTotal l = new LineTotal();
             if (datag.CurrentRow == null)
             {
                 return;
@@ -236,13 +255,12 @@ namespace POS_System
                     ShowSales();
                     break;
                 }
-                if(s.Quantity == 1)
-                {
-                    sale.Remove(s);
-                    ShowSales();
-                    break;
-                }
             }
+            if (s.Quantity <= 0)
+            {
+                sale.Remove(s);
+            }
+            ShowSales();
         }
         private void finish_Click(object sender, EventArgs e)
         {

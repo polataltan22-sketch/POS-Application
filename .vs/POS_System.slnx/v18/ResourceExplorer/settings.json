@@ -1,13 +1,20 @@
 {
   "ShowEmptyProjects": false,
-  "SelectedGroups": [],
-  "ExpandedProjects": [],
+  "SelectedGroups": [
+    "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Properties\\Resources.resx",
+    "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.resx"
+  ],
+  "ExpandedProjects": [
+    "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS_System.csproj"
+  ],
   "EnableSpellChecker": true,
   "ColumnOrder": [
     "name",
     "type",
     "neutral-value",
-    "neutral-comment"
+    "neutral-comment",
+    "file-path",
+    "file-name"
   ],
   "VisibleColumnKeys": [
     "name",
