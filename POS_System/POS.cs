@@ -65,6 +65,12 @@ namespace POS_System
                 {
                     s.Quantity += 1;
                     s.Total = s.Quantity * p.Price;
+                    if(s.Quantity == 6)
+                    {
+                        MessageBox.Show("One customer can't order more than 5 identical items.");
+                        s.Quantity = 5;
+                        s.Total = s.Quantity * p.Price;
+                    }
                     found = true;
                     break;
                 }
@@ -77,6 +83,7 @@ namespace POS_System
                 s.Total = p.Price;
                 sale.Add(s);
             }
+
             ShowSales();
         }
         private void food_Click(object sender, EventArgs e)
@@ -192,11 +199,17 @@ namespace POS_System
             Sale s = (Sale)datag.CurrentRow.DataBoundItem;
             foreach(Product p in products)
             {
-                if (s.OrderedProduct == p.Name)
+                if (s.OrderedProduct == p.Name && s.Quantity != 5)
                 {
                     s.Quantity += 1;
                     s.Total = s.Quantity * p.Price;
                     ShowSales();
+                    break;
+                }
+                else if(s.Quantity == 5)
+                {
+                    MessageBox.Show("One customer can't order more than 5 identical items.");
+                    s.Quantity = 5;
                     break;
                 }
             }

@@ -131,7 +131,7 @@
             datag.BackgroundColor = SystemColors.Control;
             datag.BorderStyle = BorderStyle.Fixed3D;
             datag.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = SystemColors.Control;
             dataGridViewCellStyle1.Font = new Font("Bahnschrift Condensed", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
             dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
@@ -142,7 +142,7 @@
             datag.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             datag.Columns.AddRange(new DataGridViewColumn[] { quantityDataGridViewTextBoxColumn, orderedProductDataGridViewTextBoxColumn, totalDataGridViewTextBoxColumn });
             datag.DataSource = saleBindingSource;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = SystemColors.Window;
             dataGridViewCellStyle2.Font = new Font("Bahnschrift Condensed", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
             dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
