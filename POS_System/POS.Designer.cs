@@ -49,8 +49,12 @@
             lineTotal = new TextBox();
             label = new Label();
             card = new Button();
-            cashI = new TextBox();
+            cashIn = new TextBox();
             label1 = new Label();
+            cashOut = new TextBox();
+            label2 = new Label();
+            toolTip1 = new ToolTip(components);
+            toolTip2 = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)datag).BeginInit();
             ((System.ComponentModel.ISupportInitialize)saleBindingSource).BeginInit();
             SuspendLayout();
@@ -158,7 +162,7 @@
             datag.ReadOnly = true;
             datag.RowHeadersVisible = false;
             datag.RowHeadersWidth = 62;
-            datag.Size = new Size(750, 371);
+            datag.Size = new Size(750, 251);
             datag.TabIndex = 2;
             datag.CellContentClick += datag_CellContentClick;
             // 
@@ -238,13 +242,14 @@
             name.PlaceholderText = "Enter customer name...";
             name.Size = new Size(750, 46);
             name.TabIndex = 5;
+            toolTip2.SetToolTip(name, "This line can be left empty.");
             // 
             // lineTotal
             // 
             lineTotal.BackColor = SystemColors.Info;
             lineTotal.BorderStyle = BorderStyle.FixedSingle;
             lineTotal.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lineTotal.Location = new Point(972, 396);
+            lineTotal.Location = new Point(1016, 280);
             lineTotal.Name = "lineTotal";
             lineTotal.ReadOnly = true;
             lineTotal.Size = new Size(155, 46);
@@ -258,7 +263,7 @@
             label.AutoSize = true;
             label.BackColor = SystemColors.Info;
             label.Font = new Font("Bahnschrift Condensed", 19F);
-            label.Location = new Point(820, 396);
+            label.Location = new Point(820, 280);
             label.Name = "label";
             label.Size = new Size(146, 46);
             label.TabIndex = 7;
@@ -276,28 +281,66 @@
             card.Text = "Card";
             card.UseVisualStyleBackColor = false;
             // 
-            // cashI
+            // cashIn
             // 
-            cashI.BackColor = SystemColors.Info;
-            cashI.BorderStyle = BorderStyle.FixedSingle;
-            cashI.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            cashI.Location = new Point(1415, 396);
-            cashI.Name = "cashI";
-            cashI.Size = new Size(155, 46);
-            cashI.TabIndex = 6;
-            cashI.Text = "$";
-            cashI.TextAlign = HorizontalAlignment.Center;
+            cashIn.BackColor = SystemColors.Info;
+            cashIn.BorderStyle = BorderStyle.FixedSingle;
+            cashIn.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            cashIn.Location = new Point(1016, 337);
+            cashIn.Name = "cashIn";
+            cashIn.Size = new Size(155, 46);
+            cashIn.TabIndex = 6;
+            cashIn.Text = "$";
+            cashIn.TextAlign = HorizontalAlignment.Center;
+            toolTip1.SetToolTip(cashIn, "Enter the cash given by the customer here.");
+            cashIn.TextChanged += cashIn_TextChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.BackColor = SystemColors.Info;
             label1.Font = new Font("Bahnschrift Condensed", 19F);
-            label1.Location = new Point(1243, 396);
+            label1.Location = new Point(820, 337);
             label1.Name = "label1";
             label1.Size = new Size(166, 46);
             label1.TabIndex = 7;
             label1.Text = "Cash Given:";
+            // 
+            // cashOut
+            // 
+            cashOut.BackColor = SystemColors.Info;
+            cashOut.BorderStyle = BorderStyle.FixedSingle;
+            cashOut.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            cashOut.Location = new Point(1016, 395);
+            cashOut.Name = "cashOut";
+            cashOut.ReadOnly = true;
+            cashOut.Size = new Size(155, 46);
+            cashOut.TabIndex = 6;
+            cashOut.Text = "0,00 $";
+            cashOut.TextAlign = HorizontalAlignment.Center;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = SystemColors.Info;
+            label2.Font = new Font("Bahnschrift Condensed", 19F);
+            label2.Location = new Point(820, 395);
+            label2.Name = "label2";
+            label2.Size = new Size(118, 46);
+            label2.TabIndex = 7;
+            label2.Text = "Change:";
+            // 
+            // toolTip1
+            // 
+            toolTip1.IsBalloon = true;
+            toolTip1.ToolTipIcon = ToolTipIcon.Info;
+            toolTip1.ToolTipTitle = "Tip";
+            // 
+            // toolTip2
+            // 
+            toolTip2.IsBalloon = true;
+            toolTip2.ToolTipIcon = ToolTipIcon.Info;
+            toolTip2.ToolTipTitle = "Tip";
             // 
             // POS
             // 
@@ -307,9 +350,11 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.None;
             ClientSize = new Size(1578, 844);
+            Controls.Add(label2);
             Controls.Add(label1);
+            Controls.Add(cashOut);
             Controls.Add(label);
-            Controls.Add(cashI);
+            Controls.Add(cashIn);
             Controls.Add(lineTotal);
             Controls.Add(name);
             Controls.Add(card);
@@ -353,7 +398,11 @@
         private TextBox lineTotal;
         private Label label;
         private Button card;
-        private TextBox cashI;
+        private TextBox cashIn;
         private Label label1;
+        private TextBox cashOut;
+        private Label label2;
+        private ToolTip toolTip1;
+        private ToolTip toolTip2;
     }
 }

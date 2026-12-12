@@ -29,14 +29,14 @@ namespace POS_System
             products.Add(new Product { ID = 9, Category = "Food", Name = "Chicken Wrap", Price = 10.25m });
             products.Add(new Product { ID = 10, Category = "Food", Name = "Meatballs", Price = 13.99m });
 
-            
+
             products.Add(new Product { ID = 11, Category = "Beverages", Name = "Coke", Price = 2.99m });
             products.Add(new Product { ID = 12, Category = "Beverages", Name = "Water", Price = 1.50m });
             products.Add(new Product { ID = 13, Category = "Beverages", Name = "Tea", Price = 2.50m });
             products.Add(new Product { ID = 14, Category = "Beverages", Name = "Coffee", Price = 3.75m });
             products.Add(new Product { ID = 15, Category = "Beverages", Name = "Juice", Price = 3.99m });
 
-            
+
             products.Add(new Product { ID = 16, Category = "Soup", Name = "Chicken noodle soup", Price = 6.50m });
             products.Add(new Product { ID = 17, Category = "Soup", Name = "Tomato soup", Price = 5.99m });
             products.Add(new Product { ID = 18, Category = "Soup", Name = "Minestrone", Price = 6.25m });
@@ -48,7 +48,7 @@ namespace POS_System
             products.Add(new Product { ID = 24, Category = "Soup", Name = "Miso soup", Price = 4.50m });
             products.Add(new Product { ID = 25, Category = "Soup", Name = "Beef and barley soup", Price = 7.99m });
 
-            
+
             products.Add(new Product { ID = 26, Category = "Desserts", Name = "Chocolate brownies", Price = 6.99m });
             products.Add(new Product { ID = 27, Category = "Desserts", Name = "Apple crisp", Price = 7.50m });
             products.Add(new Product { ID = 28, Category = "Desserts", Name = "Mug cake", Price = 5.50m });
@@ -82,7 +82,7 @@ namespace POS_System
                     {
                         string MessageBody = "One customer can't order more than 5 identical items.";
                         string windowTitle = "Warning!";
-                        MessageBox.Show(MessageBody,windowTitle);
+                        MessageBox.Show(MessageBody, windowTitle);
                         s.Quantity = 5;
                         s.Total = s.Quantity * p.Price;
                     }
@@ -211,7 +211,7 @@ namespace POS_System
 
         private void lineTotal_TextChanged(object sender, EventArgs e)
         {
-            
+
         }
 
         private void add_Click(object sender, EventArgs e)
@@ -356,6 +356,11 @@ namespace POS_System
                     soup.ForeColor = Color.Black;
                 }
             }
+        }
+
+        private void cashIn_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
