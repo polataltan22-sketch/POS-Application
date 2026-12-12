@@ -9,6 +9,6 @@ namespace POS_System
     {
         public int Quantity { get; set; }
         public string OrderedProduct { get; set; } = string.Empty;
-        public int Total { get; set; }
+        public decimal Total { get; set; }
     }
 }

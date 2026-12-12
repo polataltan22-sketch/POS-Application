@@ -6,6 +6,6 @@ namespace POS_System
 {
     public class LineTotal
     {
-        public int Linetotal { get; set; }
+        public decimal Linetotal { get; set; }
     }
 }

@@ -44,10 +44,13 @@
             saleBindingSource = new BindingSource(components);
             add = new Button();
             remove = new Button();
-            finish = new Button();
+            cash = new Button();
             name = new TextBox();
             lineTotal = new TextBox();
             label = new Label();
+            card = new Button();
+            cashI = new TextBox();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)datag).BeginInit();
             ((System.ComponentModel.ISupportInitialize)saleBindingSource).BeginInit();
             SuspendLayout();
@@ -108,7 +111,7 @@
             // panel
             // 
             panel.AutoScroll = true;
-            panel.BackColor = SystemColors.Control;
+            panel.BackColor = Color.MintCream;
             panel.BorderStyle = BorderStyle.Fixed3D;
             panel.FlowDirection = FlowDirection.RightToLeft;
             panel.Font = new Font("Bahnschrift Condensed", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
@@ -155,7 +158,7 @@
             datag.ReadOnly = true;
             datag.RowHeadersVisible = false;
             datag.RowHeadersWidth = 62;
-            datag.Size = new Size(750, 337);
+            datag.Size = new Size(750, 371);
             datag.TabIndex = 2;
             datag.CellContentClick += datag_CellContentClick;
             // 
@@ -213,21 +216,21 @@
             remove.UseVisualStyleBackColor = false;
             remove.Click += remove_Click;
             // 
-            // finish
+            // cash
             // 
-            finish.BackColor = Color.FromArgb(192, 0, 0);
-            finish.Cursor = Cursors.Hand;
-            finish.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            finish.Location = new Point(820, 652);
-            finish.Name = "finish";
-            finish.Size = new Size(750, 147);
-            finish.TabIndex = 4;
-            finish.Text = "Finish";
-            finish.UseVisualStyleBackColor = false;
-            finish.Click += finish_Click;
+            cash.BackColor = Color.FromArgb(192, 0, 0);
+            cash.Cursor = Cursors.Hand;
+            cash.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            cash.Location = new Point(820, 652);
+            cash.Name = "cash";
+            cash.Size = new Size(365, 147);
+            cash.TabIndex = 4;
+            cash.Text = "Cash";
+            cash.UseVisualStyleBackColor = false;
             // 
             // name
             // 
+            name.BackColor = SystemColors.Control;
             name.BorderStyle = BorderStyle.FixedSingle;
             name.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             name.Location = new Point(820, 449);
@@ -241,11 +244,13 @@
             lineTotal.BackColor = SystemColors.Info;
             lineTotal.BorderStyle = BorderStyle.FixedSingle;
             lineTotal.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lineTotal.Location = new Point(1227, 380);
+            lineTotal.Location = new Point(972, 396);
             lineTotal.Name = "lineTotal";
             lineTotal.ReadOnly = true;
             lineTotal.Size = new Size(155, 46);
             lineTotal.TabIndex = 6;
+            lineTotal.Text = "0,00 $";
+            lineTotal.TextAlign = HorizontalAlignment.Center;
             lineTotal.TextChanged += lineTotal_TextChanged;
             // 
             // label
@@ -253,11 +258,46 @@
             label.AutoSize = true;
             label.BackColor = SystemColors.Info;
             label.Font = new Font("Bahnschrift Condensed", 19F);
-            label.Location = new Point(1017, 380);
+            label.Location = new Point(820, 396);
             label.Name = "label";
             label.Size = new Size(146, 46);
             label.TabIndex = 7;
             label.Text = "Line Total:";
+            // 
+            // card
+            // 
+            card.BackColor = Color.FromArgb(192, 0, 0);
+            card.Cursor = Cursors.Hand;
+            card.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            card.Location = new Point(1205, 652);
+            card.Name = "card";
+            card.Size = new Size(365, 147);
+            card.TabIndex = 4;
+            card.Text = "Card";
+            card.UseVisualStyleBackColor = false;
+            // 
+            // cashI
+            // 
+            cashI.BackColor = SystemColors.Info;
+            cashI.BorderStyle = BorderStyle.FixedSingle;
+            cashI.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            cashI.Location = new Point(1415, 396);
+            cashI.Name = "cashI";
+            cashI.Size = new Size(155, 46);
+            cashI.TabIndex = 6;
+            cashI.Text = "$";
+            cashI.TextAlign = HorizontalAlignment.Center;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = SystemColors.Info;
+            label1.Font = new Font("Bahnschrift Condensed", 19F);
+            label1.Location = new Point(1243, 396);
+            label1.Name = "label1";
+            label1.Size = new Size(166, 46);
+            label1.TabIndex = 7;
+            label1.Text = "Cash Given:";
             // 
             // POS
             // 
@@ -267,10 +307,13 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.None;
             ClientSize = new Size(1578, 844);
+            Controls.Add(label1);
             Controls.Add(label);
+            Controls.Add(cashI);
             Controls.Add(lineTotal);
             Controls.Add(name);
-            Controls.Add(finish);
+            Controls.Add(card);
+            Controls.Add(cash);
             Controls.Add(remove);
             Controls.Add(add);
             Controls.Add(datag);
@@ -305,9 +348,12 @@
         private BindingSource saleBindingSource;
         private Button add;
         private Button remove;
-        private Button finish;
+        private Button cash;
         private TextBox name;
         private TextBox lineTotal;
         private Label label;
+        private Button card;
+        private TextBox cashI;
+        private Label label1;
     }
 }

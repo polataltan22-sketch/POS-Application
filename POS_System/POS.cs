@@ -5,7 +5,6 @@ namespace POS_System
 {
     public partial class POS : Form
     {
-        List<LineTotal> li = new List<LineTotal>();
         List<Sale> sale = new List<Sale>();
         List<Product> products = new List<Product>();
         public POS()
@@ -19,39 +18,42 @@ namespace POS_System
             datag.MultiSelect = false;
             panel.FlowDirection = FlowDirection.LeftToRight;
 
-            products.Add(new Product { ID = 1, Category = "Food", Name = "Kebap", Price = 12 });
-            products.Add(new Product { ID = 2, Category = "Food", Name = "Hamburger", Price = 15 });
-            products.Add(new Product { ID = 3, Category = "Food", Name = "Borek", Price = 8 });
-            products.Add(new Product { ID = 4, Category = "Food", Name = "Meat & Rice", Price = 17 });
-            products.Add(new Product { ID = 5, Category = "Food", Name = "Pasta", Price = 15 });
-            products.Add(new Product { ID = 6, Category = "Food", Name = "Lahmacun", Price = 7 });
-            products.Add(new Product { ID = 7, Category = "Food", Name = "Pizza", Price = 16 });
-            products.Add(new Product { ID = 8, Category = "Food", Name = "Doner", Price = 11 });
-            products.Add(new Product { ID = 9, Category = "Food", Name = "Chicken Wrap", Price = 10 });
-            products.Add(new Product { ID = 10, Category = "Food", Name = "Meatballs", Price = 14 });
+            products.Add(new Product { ID = 1, Category = "Food", Name = "Kebap", Price = 12.50m });
+            products.Add(new Product { ID = 2, Category = "Food", Name = "Hamburger", Price = 14.99m });
+            products.Add(new Product { ID = 3, Category = "Food", Name = "Borek", Price = 8.50m });
+            products.Add(new Product { ID = 4, Category = "Food", Name = "Meat & Rice", Price = 16.95m });
+            products.Add(new Product { ID = 5, Category = "Food", Name = "Pasta", Price = 14.50m });
+            products.Add(new Product { ID = 6, Category = "Food", Name = "Lahmacun", Price = 6.99m });
+            products.Add(new Product { ID = 7, Category = "Food", Name = "Pizza", Price = 15.99m });
+            products.Add(new Product { ID = 8, Category = "Food", Name = "Doner", Price = 11.50m });
+            products.Add(new Product { ID = 9, Category = "Food", Name = "Chicken Wrap", Price = 10.25m });
+            products.Add(new Product { ID = 10, Category = "Food", Name = "Meatballs", Price = 13.99m });
 
-            products.Add(new Product { ID = 11, Category = "Beverages", Name = "Coke", Price = 3 });
-            products.Add(new Product { ID = 12, Category = "Beverages", Name = "Water", Price = 2 });
-            products.Add(new Product { ID = 13, Category = "Beverages", Name = "Tea", Price = 3 });
-            products.Add(new Product { ID = 14, Category = "Beverages", Name = "Coffe", Price = 4 });
-            products.Add(new Product { ID = 15, Category = "Beverages", Name = "Juice", Price = 4 });
+            
+            products.Add(new Product { ID = 11, Category = "Beverages", Name = "Coke", Price = 2.99m });
+            products.Add(new Product { ID = 12, Category = "Beverages", Name = "Water", Price = 1.50m });
+            products.Add(new Product { ID = 13, Category = "Beverages", Name = "Tea", Price = 2.50m });
+            products.Add(new Product { ID = 14, Category = "Beverages", Name = "Coffee", Price = 3.75m });
+            products.Add(new Product { ID = 15, Category = "Beverages", Name = "Juice", Price = 3.99m });
 
-            products.Add(new Product { ID = 16, Category = "Soup", Name = "Chicken noodle soup", Price = 6 });
-            products.Add(new Product { ID = 17, Category = "Soup", Name = "Tomato soup", Price = 6 });
-            products.Add(new Product { ID = 18, Category = "Soup", Name = "Minestrone", Price = 6 });
-            products.Add(new Product { ID = 19, Category = "Soup", Name = "Lentil soup", Price = 6 });
-            products.Add(new Product { ID = 20, Category = "Soup", Name = "French onion soup", Price = 9 });
-            products.Add(new Product { ID = 21, Category = "Soup", Name = "Clam chowder", Price = 9 });
-            products.Add(new Product { ID = 22, Category = "Soup", Name = "Butternut squash soup", Price = 7 });
-            products.Add(new Product { ID = 23, Category = "Soup", Name = "Cream of mushroom soup", Price = 7 });
-            products.Add(new Product { ID = 24, Category = "Soup", Name = "Miso soup", Price = 4 });
-            products.Add(new Product { ID = 25, Category = "Soup", Name = "Beef and barley soup", Price = 8 });
+            
+            products.Add(new Product { ID = 16, Category = "Soup", Name = "Chicken noodle soup", Price = 6.50m });
+            products.Add(new Product { ID = 17, Category = "Soup", Name = "Tomato soup", Price = 5.99m });
+            products.Add(new Product { ID = 18, Category = "Soup", Name = "Minestrone", Price = 6.25m });
+            products.Add(new Product { ID = 19, Category = "Soup", Name = "Lentil soup", Price = 5.75m });
+            products.Add(new Product { ID = 20, Category = "Soup", Name = "French onion soup", Price = 8.95m });
+            products.Add(new Product { ID = 21, Category = "Soup", Name = "Clam chowder", Price = 9.25m });
+            products.Add(new Product { ID = 22, Category = "Soup", Name = "Butternut squash soup", Price = 7.25m });
+            products.Add(new Product { ID = 23, Category = "Soup", Name = "Cream of mushroom soup", Price = 6.95m });
+            products.Add(new Product { ID = 24, Category = "Soup", Name = "Miso soup", Price = 4.50m });
+            products.Add(new Product { ID = 25, Category = "Soup", Name = "Beef and barley soup", Price = 7.99m });
 
-            products.Add(new Product { ID = 26, Category = "Desserts", Name = "Chocolate brownies", Price = 7 });
-            products.Add(new Product { ID = 27, Category = "Desserts", Name = "Apple crisp", Price = 8 });
-            products.Add(new Product { ID = 28, Category = "Desserts", Name = "Mug cake", Price = 6 });
-            products.Add(new Product { ID = 29, Category = "Desserts", Name = "Cheesecake", Price = 9 });
-            products.Add(new Product { ID = 30, Category = "Desserts", Name = "Pudding", Price = 6 });
+            
+            products.Add(new Product { ID = 26, Category = "Desserts", Name = "Chocolate brownies", Price = 6.99m });
+            products.Add(new Product { ID = 27, Category = "Desserts", Name = "Apple crisp", Price = 7.50m });
+            products.Add(new Product { ID = 28, Category = "Desserts", Name = "Mug cake", Price = 5.50m });
+            products.Add(new Product { ID = 29, Category = "Desserts", Name = "Cheesecake", Price = 8.99m });
+            products.Add(new Product { ID = 30, Category = "Desserts", Name = "Pudding", Price = 5.99m });
         }
         private void LineTotal(string ttl)
         {
@@ -115,8 +117,9 @@ namespace POS_System
                     Button food = new Button
                     {
                         Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
-                        Width = 200,
+                        Width = 220,
                         Height = 249,
+                        BackColor = Color.Lavender,
                         Tag = p
                     };
                     food.Click += Data_Click;
@@ -137,8 +140,9 @@ namespace POS_System
                     Button bvg = new Button
                     {
                         Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
-                        Width = 200,
+                        Width = 220,
                         Height = 249,
+                        BackColor = Color.Lavender,
                         Tag = p,
                     };
                     bvg.Click += Data_Click;
@@ -159,8 +163,9 @@ namespace POS_System
                     Button sp = new Button
                     {
                         Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
-                        Width = 200,
+                        Width = 300,
                         Height = 249,
+                        BackColor = Color.Lavender,
                         Tag = p
                     };
                     sp.Click += Data_Click;
@@ -181,8 +186,9 @@ namespace POS_System
                     Button dst = new Button
                     {
                         Text = $"ID: {p.ID}\n{p.Name} - ${p.Price}",
-                        Width = 200,
+                        Width = 250,
                         Height = 249,
+                        BackColor = Color.Lavender,
                         Tag = p
                     };
                     dst.Click += Data_Click;
@@ -216,17 +222,21 @@ namespace POS_System
                 return;
             }
             Sale s = (Sale)datag.CurrentRow.DataBoundItem;
-            foreach(Product p in products)
+            foreach (Product p in products)
             {
                 if (s.OrderedProduct == p.Name && s.Quantity != 5)
                 {
                     s.Quantity += 1;
                     s.Total = s.Quantity * p.Price;
-                    l.Linetotal += s.Total;
+                    foreach (Sale item in sale)
+                    {
+                        l.Linetotal += item.Total;
+                    }
                     LineTotal($"{l.Linetotal} $");
                     ShowSales();
                     break;
-                }else if (s.Quantity == 5)
+                }
+                else if (s.OrderedProduct == p.Name && s.Quantity == 5)
                 {
                     string MessageBody = "One customer can't order more than 5 identical items.";
                     string windowTitle = "Warning!";
@@ -252,6 +262,11 @@ namespace POS_System
                 {
                     s.Quantity -= 1;
                     s.Total = s.Quantity * p.Price;
+                    foreach (Sale item in sale)
+                    {
+                        l.Linetotal += item.Total;
+                    }
+                    LineTotal($"{l.Linetotal} $");
                     ShowSales();
                     break;
                 }
@@ -261,10 +276,6 @@ namespace POS_System
                 sale.Remove(s);
             }
             ShowSales();
-        }
-        private void finish_Click(object sender, EventArgs e)
-        {
-
         }
         private void foodCat()
         {
