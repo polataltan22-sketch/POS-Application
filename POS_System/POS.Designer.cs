@@ -51,10 +51,11 @@
             card = new Button();
             cashIn = new TextBox();
             label1 = new Label();
-            cashOut = new TextBox();
-            label2 = new Label();
             toolTip1 = new ToolTip(components);
             toolTip2 = new ToolTip(components);
+            save = new Button();
+            edit = new Button();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)datag).BeginInit();
             ((System.ComponentModel.ISupportInitialize)saleBindingSource).BeginInit();
             SuspendLayout();
@@ -125,7 +126,6 @@
             panel.Size = new Size(786, 285);
             panel.TabIndex = 1;
             panel.WrapContents = false;
-            panel.Paint += panel_Paint;
             // 
             // datag
             // 
@@ -135,7 +135,7 @@
             datag.AllowUserToResizeRows = false;
             datag.AutoGenerateColumns = false;
             datag.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            datag.BackgroundColor = SystemColors.Control;
+            datag.BackgroundColor = Color.MintCream;
             datag.BorderStyle = BorderStyle.Fixed3D;
             datag.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -162,7 +162,7 @@
             datag.ReadOnly = true;
             datag.RowHeadersVisible = false;
             datag.RowHeadersWidth = 62;
-            datag.Size = new Size(750, 251);
+            datag.Size = new Size(750, 272);
             datag.TabIndex = 2;
             datag.CellContentClick += datag_CellContentClick;
             // 
@@ -196,7 +196,7 @@
             // 
             // add
             // 
-            add.BackColor = Color.FromArgb(192, 0, 0);
+            add.BackColor = Color.Maroon;
             add.Cursor = Cursors.Hand;
             add.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             add.Location = new Point(820, 514);
@@ -206,10 +206,12 @@
             add.Text = "+";
             add.UseVisualStyleBackColor = false;
             add.Click += add_Click;
+            add.MouseEnter += add_enter;
+            add.MouseLeave += add_leave;
             // 
             // remove
             // 
-            remove.BackColor = Color.FromArgb(192, 0, 0);
+            remove.BackColor = Color.Maroon;
             remove.Cursor = Cursors.Hand;
             remove.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             remove.Location = new Point(1205, 514);
@@ -219,10 +221,12 @@
             remove.Text = "-";
             remove.UseVisualStyleBackColor = false;
             remove.Click += remove_Click;
+            remove.MouseEnter += re_enter;
+            remove.MouseLeave += re_leave;
             // 
             // cash
             // 
-            cash.BackColor = Color.FromArgb(192, 0, 0);
+            cash.BackColor = Color.Maroon;
             cash.Cursor = Cursors.Hand;
             cash.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             cash.Location = new Point(820, 652);
@@ -231,16 +235,19 @@
             cash.TabIndex = 4;
             cash.Text = "Cash";
             cash.UseVisualStyleBackColor = false;
+            cash.Click += cash_Click;
+            cash.MouseEnter += cash_enter;
+            cash.MouseLeave += cash_leave;
             // 
             // name
             // 
-            name.BackColor = SystemColors.Control;
+            name.BackColor = Color.MintCream;
             name.BorderStyle = BorderStyle.FixedSingle;
             name.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             name.Location = new Point(820, 449);
             name.Name = "name";
             name.PlaceholderText = "Enter customer name...";
-            name.Size = new Size(750, 46);
+            name.Size = new Size(365, 46);
             name.TabIndex = 5;
             toolTip2.SetToolTip(name, "This line can be left empty.");
             // 
@@ -249,21 +256,20 @@
             lineTotal.BackColor = SystemColors.Info;
             lineTotal.BorderStyle = BorderStyle.FixedSingle;
             lineTotal.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lineTotal.Location = new Point(1016, 280);
+            lineTotal.Location = new Point(1016, 309);
             lineTotal.Name = "lineTotal";
             lineTotal.ReadOnly = true;
-            lineTotal.Size = new Size(155, 46);
+            lineTotal.Size = new Size(169, 46);
             lineTotal.TabIndex = 6;
             lineTotal.Text = "0,00 $";
             lineTotal.TextAlign = HorizontalAlignment.Center;
-            lineTotal.TextChanged += lineTotal_TextChanged;
             // 
             // label
             // 
             label.AutoSize = true;
             label.BackColor = SystemColors.Info;
             label.Font = new Font("Bahnschrift Condensed", 19F);
-            label.Location = new Point(820, 280);
+            label.Location = new Point(820, 309);
             label.Name = "label";
             label.Size = new Size(146, 46);
             label.TabIndex = 7;
@@ -271,7 +277,7 @@
             // 
             // card
             // 
-            card.BackColor = Color.FromArgb(192, 0, 0);
+            card.BackColor = Color.Maroon;
             card.Cursor = Cursors.Hand;
             card.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             card.Location = new Point(1205, 652);
@@ -280,55 +286,32 @@
             card.TabIndex = 4;
             card.Text = "Card";
             card.UseVisualStyleBackColor = false;
+            card.Click += card_Click;
+            card.MouseEnter += card_enter;
+            card.MouseLeave += card_leave;
             // 
             // cashIn
             // 
             cashIn.BackColor = SystemColors.Info;
             cashIn.BorderStyle = BorderStyle.FixedSingle;
             cashIn.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            cashIn.Location = new Point(1016, 337);
+            cashIn.Location = new Point(1016, 383);
             cashIn.Name = "cashIn";
-            cashIn.Size = new Size(155, 46);
+            cashIn.Size = new Size(169, 46);
             cashIn.TabIndex = 6;
-            cashIn.Text = "$";
             cashIn.TextAlign = HorizontalAlignment.Center;
             toolTip1.SetToolTip(cashIn, "Enter the cash given by the customer here.");
-            cashIn.TextChanged += cashIn_TextChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.BackColor = SystemColors.Info;
             label1.Font = new Font("Bahnschrift Condensed", 19F);
-            label1.Location = new Point(820, 337);
+            label1.Location = new Point(820, 383);
             label1.Name = "label1";
             label1.Size = new Size(166, 46);
             label1.TabIndex = 7;
             label1.Text = "Cash Given:";
-            // 
-            // cashOut
-            // 
-            cashOut.BackColor = SystemColors.Info;
-            cashOut.BorderStyle = BorderStyle.FixedSingle;
-            cashOut.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            cashOut.Location = new Point(1016, 395);
-            cashOut.Name = "cashOut";
-            cashOut.ReadOnly = true;
-            cashOut.Size = new Size(155, 46);
-            cashOut.TabIndex = 6;
-            cashOut.Text = "0,00 $";
-            cashOut.TextAlign = HorizontalAlignment.Center;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.BackColor = SystemColors.Info;
-            label2.Font = new Font("Bahnschrift Condensed", 19F);
-            label2.Location = new Point(820, 395);
-            label2.Name = "label2";
-            label2.Size = new Size(118, 46);
-            label2.TabIndex = 7;
-            label2.Text = "Change:";
             // 
             // toolTip1
             // 
@@ -342,6 +325,45 @@
             toolTip2.ToolTipIcon = ToolTipIcon.Info;
             toolTip2.ToolTipTitle = "Tip";
             // 
+            // save
+            // 
+            save.BackColor = Color.Yellow;
+            save.Font = new Font("Bahnschrift Condensed", 15F);
+            save.Location = new Point(1205, 449);
+            save.Name = "save";
+            save.Size = new Size(177, 46);
+            save.TabIndex = 8;
+            save.Text = "Save";
+            save.UseVisualStyleBackColor = false;
+            save.Click += save_Click;
+            // 
+            // edit
+            // 
+            edit.BackColor = Color.Yellow;
+            edit.Font = new Font("Bahnschrift Condensed", 15F);
+            edit.Location = new Point(1389, 449);
+            edit.Name = "edit";
+            edit.Size = new Size(177, 46);
+            edit.TabIndex = 8;
+            edit.Text = "Edit";
+            edit.UseVisualStyleBackColor = false;
+            edit.Click += edit_Click;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.Maroon;
+            button1.Cursor = Cursors.Hand;
+            button1.Font = new Font("Bahnschrift Condensed", 15F);
+            button1.Location = new Point(1205, 309);
+            button1.Name = "button1";
+            button1.Size = new Size(361, 120);
+            button1.TabIndex = 9;
+            button1.Text = "All Time Orders";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
+            button1.MouseEnter += btn_enter;
+            button1.MouseLeave += btn_leave;
+            // 
             // POS
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -350,9 +372,10 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.None;
             ClientSize = new Size(1578, 844);
-            Controls.Add(label2);
+            Controls.Add(button1);
+            Controls.Add(edit);
+            Controls.Add(save);
             Controls.Add(label1);
-            Controls.Add(cashOut);
             Controls.Add(label);
             Controls.Add(cashIn);
             Controls.Add(lineTotal);
@@ -400,9 +423,10 @@
         private Button card;
         private TextBox cashIn;
         private Label label1;
-        private TextBox cashOut;
-        private Label label2;
         private ToolTip toolTip1;
         private ToolTip toolTip2;
+        private Button save;
+        private Button edit;
+        private Button button1;
     }
 }

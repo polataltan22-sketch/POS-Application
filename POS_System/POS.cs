@@ -1,10 +1,13 @@
+using Microsoft.Data.SqlClient;
 using System.ComponentModel;
+using System.Data;
 using System.Runtime.CompilerServices;
 
 namespace POS_System
 {
     public partial class POS : Form
     {
+        OrderRepo orders = new OrderRepo();
         List<Sale> sale = new List<Sale>();
         List<Product> products = new List<Product>();
         public POS()
@@ -54,15 +57,6 @@ namespace POS_System
             products.Add(new Product { ID = 28, Category = "Desserts", Name = "Mug cake", Price = 5.50m });
             products.Add(new Product { ID = 29, Category = "Desserts", Name = "Cheesecake", Price = 8.99m });
             products.Add(new Product { ID = 30, Category = "Desserts", Name = "Pudding", Price = 5.99m });
-        }
-        private void LineTotal(string ttl)
-        {
-            lineTotal.Text = ttl;
-        }
-        private void ShowSales()
-        {
-            datag.DataSource = null;
-            datag.DataSource = sale;
         }
         private void Data_Click(object sender, EventArgs e)
         {
@@ -198,22 +192,11 @@ namespace POS_System
             dessertCat();
         }
 
-        private void panel_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void datag_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (datag.CurrentRow == null)
                 return;
         }
-
-        private void lineTotal_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void add_Click(object sender, EventArgs e)
         {
             LineTotal l = new LineTotal();
@@ -247,7 +230,6 @@ namespace POS_System
                 }
             }
         }
-
         private void remove_Click(object sender, EventArgs e)
         {
             LineTotal l = new LineTotal();
@@ -277,6 +259,108 @@ namespace POS_System
             }
             ShowSales();
         }
+        private void cash_Click(object sender, EventArgs e)
+        {
+            if (sale.Count == 0)
+            {
+                MessageBox.Show("There is no order to pay for.", "Info");
+                return;
+            }
+
+            decimal total = GetOrderTotal();
+            decimal cashGiven;
+
+            if (!decimal.TryParse(cashIn.Text, out cashGiven))
+            {
+                MessageBox.Show("Please enter the cash given by the customer first.", "Info");
+                cashIn.Focus();
+                return;
+            }
+
+            if (cashGiven < total)
+            {
+                MessageBox.Show($"The cash given is not enough. Missing amount: {total - cashGiven:F2} $", "Info");
+                cashIn.Focus();
+                return;
+            }
+
+            decimal change = cashGiven - total;
+            MessageBox.Show($"Change to give to the customer: {change:F2} $", "CHANGE");
+            try
+            {
+                orders.SaveOrder(name.Text.Trim(), GetOrderTotal(), "Cash"); 
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not save the order: " + ex.Message, "Database error");
+                return;
+            }
+            FinishOrder();
+        }
+
+        private void card_Click(object sender, EventArgs e)
+        {
+            if (sale.Count == 0)
+            {
+                MessageBox.Show("There is no order to pay for.", "Warning!");
+                return;
+            }
+            try
+            {
+                orders.SaveOrder(name.Text.Trim(), GetOrderTotal(), "Card");
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not save the order: " + ex.Message, "Database error");
+                return;
+            }
+            FinishOrder();
+        }
+
+        private void save_Click(object sender, EventArgs e)
+        {
+            if (name.Text.Trim() == "")
+            {
+                return;
+            }
+            name.ReadOnly = true;
+            name.Cursor = Cursors.Default;
+        }
+
+        private void edit_Click(object sender, EventArgs e)
+        {
+            name.ReadOnly = false;
+            name.Cursor = Cursors.IBeam;
+            name.Focus();
+        }
+
+        private decimal GetOrderTotal()
+        {
+            decimal total = 0;
+            foreach (Sale s in sale)
+            {
+                total += s.Total;
+            }
+            return total;
+        }
+        private void FinishOrder()
+        {
+            sale.Clear();
+            ShowSales();
+            LineTotal("0,00 $");
+            cashIn.Clear();
+            name.Clear();
+            name.ReadOnly = false;
+        }
+        private void LineTotal(string ttl)
+        {
+            lineTotal.Text = ttl;
+        }
+        private void ShowSales()
+        {
+            datag.DataSource = null;
+            datag.DataSource = sale;
+        }
         private void foodCat()
         {
             foreach (Product p in products)
@@ -284,14 +368,18 @@ namespace POS_System
                 if (p.Category.Equals("Food"))
                 {
                     food.BackColor = Color.DarkOrange;
+                    food.Cursor = Cursors.Default;
                     food.ForeColor = Color.White;
 
+                    beverage.Cursor = Cursors.Hand;
                     beverage.BackColor = SystemColors.Highlight;
                     beverage.ForeColor = Color.Black;
 
+                    soup.Cursor = Cursors.Hand;
                     soup.BackColor = SystemColors.Highlight;
                     soup.ForeColor = Color.Black;
 
+                    dessert.Cursor = Cursors.Hand;
                     dessert.BackColor = SystemColors.Highlight;
                     dessert.ForeColor = Color.Black;
                 }
@@ -305,13 +393,17 @@ namespace POS_System
                 {
                     beverage.BackColor = Color.DarkOrange;
                     beverage.ForeColor = Color.White;
+                    beverage.Cursor = Cursors.Default;
 
+                    food.Cursor = Cursors.Hand;
                     food.BackColor = SystemColors.Highlight;
                     food.ForeColor = Color.Black;
 
+                    soup.Cursor = Cursors.Hand;
                     soup.BackColor = SystemColors.Highlight;
                     soup.ForeColor = Color.Black;
 
+                    dessert.Cursor = Cursors.Hand;
                     dessert.BackColor = SystemColors.Highlight;
                     dessert.ForeColor = Color.Black;
                 }
@@ -325,13 +417,17 @@ namespace POS_System
                 {
                     soup.BackColor = Color.DarkOrange;
                     soup.ForeColor = Color.White;
+                    soup.Cursor = Cursors.Default;
 
+                    food.Cursor = Cursors.Hand;
                     food.BackColor = SystemColors.Highlight;
                     food.ForeColor = Color.Black;
 
+                    beverage.Cursor = Cursors.Hand;
                     beverage.BackColor = SystemColors.Highlight;
                     beverage.ForeColor = Color.Black;
 
+                    dessert.Cursor = Cursors.Hand;
                     dessert.BackColor = SystemColors.Highlight;
                     dessert.ForeColor = Color.Black;
                 }
@@ -345,22 +441,104 @@ namespace POS_System
                 {
                     dessert.BackColor = Color.DarkOrange;
                     dessert.ForeColor = Color.White;
+                    dessert.Cursor = Cursors.Default;
 
+                    food.Cursor = Cursors.Hand;
                     food.BackColor = SystemColors.Highlight;
                     food.ForeColor = Color.Black;
 
+                    beverage.Cursor = Cursors.Hand;
                     beverage.BackColor = SystemColors.Highlight;
                     beverage.ForeColor = Color.Black;
 
+                    soup.Cursor = Cursors.Hand;
                     soup.BackColor = SystemColors.Highlight;
                     soup.ForeColor = Color.Black;
                 }
             }
         }
-
-        private void cashIn_TextChanged(object sender, EventArgs e)
+        private void add_enter(object sender, EventArgs e)
         {
+            add.BackColor = Color.Red;
+        }
+        private void add_leave(object sender, EventArgs e)
+        {
+            add.BackColor = Color.Maroon;
+        }
+        private void re_enter(object sender, EventArgs e)
+        {
+            remove.BackColor = Color.Red;
+        }
+        private void re_leave(object sender, EventArgs e)
+        {
+            remove.BackColor = Color.Maroon;
+        }
+        private void cash_enter(object sender, EventArgs e)
+        {
+            cash.BackColor = Color.Red;
+        }
+        private void cash_leave(object sender, EventArgs e)
+        {
+            cash.BackColor = Color.Maroon;
+        }
+        private void card_enter(object sender, EventArgs e)
+        {
+            card.BackColor = Color.Red;
+        }
+        private void card_leave(object sender, EventArgs e)
+        {
+            card.BackColor = Color.Maroon;
+        }
+        private void btn_enter(object sender, EventArgs e)
+        {
+            button1.BackColor = Color.Red;
+        }
+        private void btn_leave(object sender, EventArgs e)
+        {
+            button1.BackColor = Color.Maroon;
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DataTable table = orders.GetAllOrders();
 
+                Form f = new Form();
+                f.Text = "All Time Orders";
+                f.Icon = this.Icon;
+                f.ClientSize = new Size(750, 420);
+                f.BackColor = Color.MintCream;
+                f.StartPosition = FormStartPosition.CenterParent;
+                f.FormBorderStyle = FormBorderStyle.FixedDialog;
+                f.MaximizeBox = false;
+                f.MinimizeBox = false;
+                f.ShowInTaskbar = false;
+                f.Font = new Font("Bahnschrift Condensed", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
+
+                DataGridView grid = new DataGridView();
+                grid.Dock = DockStyle.Fill;
+                grid.AllowUserToAddRows = false;
+                grid.AllowUserToDeleteRows = false;
+                grid.AllowUserToResizeColumns = false;
+                grid.AllowUserToResizeRows = false;
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.BackgroundColor = Color.MintCream;
+                grid.BorderStyle = BorderStyle.Fixed3D;
+                grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+                grid.ReadOnly = true;
+                grid.RowHeadersVisible = false;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.MultiSelect = false;
+                grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+                grid.DataSource = table;
+
+                f.Controls.Add(grid);
+                f.ShowDialog(this);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not load the orders: " + ex.Message, "Database error");
+            }
         }
     }
 }
