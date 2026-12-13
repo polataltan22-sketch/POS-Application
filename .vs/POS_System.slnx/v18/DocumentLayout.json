@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\pos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\orderrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -46,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
@@ -130,18 +130,17 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-13T19:52:10.327Z",
               "IsPinned": true,
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "POS.cs",
               "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs",
               "RelativeDocumentMoniker": "POS_System\\POS.cs",
               "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs",
               "RelativeToolTip": "POS_System\\POS.cs",
-              "ViewState": "AgIAAPABAAAAAAAAAAAAABMCAABkAAAAAAAAAA==",
+              "ViewState": "AgIAAMIBAAAAAAAAAAAswPsBAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-13T09:54:18.293Z",
               "IsPinned": true,
@@ -150,7 +149,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "POS.Designer.cs",
               "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.Designer.cs",
               "RelativeDocumentMoniker": "POS_System\\POS.Designer.cs",
@@ -165,7 +164,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "POS.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs",
               "RelativeDocumentMoniker": "POS_System\\POS.cs",
