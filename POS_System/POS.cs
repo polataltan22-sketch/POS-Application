@@ -292,7 +292,7 @@ namespace POS_System
             }
             catch (SqlException ex)
             {
-                MessageBox.Show("Could not save the order: " + ex.Message, "Database error");
+                MessageBox.Show("Could not save the order: " + ex.Message, "D.B Error");
                 return;
             }
             FinishOrder();
@@ -311,10 +311,53 @@ namespace POS_System
             }
             catch (SqlException ex)
             {
-                MessageBox.Show("Could not save the order: " + ex.Message, "Database error");
+                MessageBox.Show("Could not save the order: " + ex.Message, "D.B Error");
                 return;
             }
             FinishOrder();
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DataTable table = orders.GetAllOrders();
+
+                Form f = new Form();
+                f.Text = "All Time Orders";
+                f.Icon = this.Icon;
+                f.ClientSize = new Size(750, 420);
+                f.BackColor = Color.MintCream;
+                f.StartPosition = FormStartPosition.CenterParent;
+                f.FormBorderStyle = FormBorderStyle.FixedDialog;
+                f.MaximizeBox = false;
+                f.MinimizeBox = false;
+                f.ShowInTaskbar = false;
+                f.Font = new Font("Bahnschrift Condensed", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
+
+                DataGridView grid = new DataGridView();
+                grid.Dock = DockStyle.Fill;
+                grid.AllowUserToAddRows = false;
+                grid.AllowUserToDeleteRows = false;
+                grid.AllowUserToResizeColumns = false;
+                grid.AllowUserToResizeRows = false;
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.BackgroundColor = Color.MintCream;
+                grid.BorderStyle = BorderStyle.Fixed3D;
+                grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+                grid.ReadOnly = true;
+                grid.RowHeadersVisible = false;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.MultiSelect = false;
+                grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+                grid.DataSource = table;
+
+                f.Controls.Add(grid);
+                f.ShowDialog(this);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not load the orders: " + ex.Message, "DB Error");
+            }
         }
 
         private void save_Click(object sender, EventArgs e)
@@ -345,6 +388,19 @@ namespace POS_System
         }
         private void FinishOrder()
         {
+            food.Cursor = Cursors.Hand;
+            food.BackColor = SystemColors.Highlight;
+            food.ForeColor = Color.Black;
+            beverage.Cursor = Cursors.Hand;
+            beverage.BackColor = SystemColors.Highlight;
+            beverage.ForeColor = Color.Black;
+            soup.Cursor = Cursors.Hand;
+            soup.BackColor = SystemColors.Highlight;
+            soup.ForeColor = Color.Black;
+            dessert.Cursor = Cursors.Hand;
+            dessert.BackColor = SystemColors.Highlight;
+            dessert.ForeColor = Color.Black;
+            panel.Controls.Clear();
             sale.Clear();
             ShowSales();
             LineTotal("0,00 $");
@@ -361,6 +417,7 @@ namespace POS_System
             datag.DataSource = null;
             datag.DataSource = sale;
         }
+
         private void foodCat()
         {
             foreach (Product p in products)
@@ -496,49 +553,6 @@ namespace POS_System
         private void btn_leave(object sender, EventArgs e)
         {
             button1.BackColor = Color.Maroon;
-        }
-        private void button1_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                DataTable table = orders.GetAllOrders();
-
-                Form f = new Form();
-                f.Text = "All Time Orders";
-                f.Icon = this.Icon;
-                f.ClientSize = new Size(750, 420);
-                f.BackColor = Color.MintCream;
-                f.StartPosition = FormStartPosition.CenterParent;
-                f.FormBorderStyle = FormBorderStyle.FixedDialog;
-                f.MaximizeBox = false;
-                f.MinimizeBox = false;
-                f.ShowInTaskbar = false;
-                f.Font = new Font("Bahnschrift Condensed", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
-
-                DataGridView grid = new DataGridView();
-                grid.Dock = DockStyle.Fill;
-                grid.AllowUserToAddRows = false;
-                grid.AllowUserToDeleteRows = false;
-                grid.AllowUserToResizeColumns = false;
-                grid.AllowUserToResizeRows = false;
-                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-                grid.BackgroundColor = Color.MintCream;
-                grid.BorderStyle = BorderStyle.Fixed3D;
-                grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-                grid.ReadOnly = true;
-                grid.RowHeadersVisible = false;
-                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                grid.MultiSelect = false;
-                grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-                grid.DataSource = table;
-
-                f.Controls.Add(grid);
-                f.ShowDialog(this);
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Could not load the orders: " + ex.Message, "Database error");
-            }
         }
     }
 }
