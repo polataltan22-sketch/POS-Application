@@ -75,7 +75,7 @@ namespace POS_System
                     if (s.Quantity == 6)
                     {
                         string MessageBody = "One customer can't order more than 5 identical items.";
-                        string windowTitle = "Warning!";
+                        string windowTitle = "Information";
                         MessageBox.Show(MessageBody, windowTitle);
                         s.Quantity = 5;
                         s.Total = s.Quantity * p.Price;
@@ -222,7 +222,7 @@ namespace POS_System
                 else if (s.OrderedProduct == p.Name && s.Quantity == 5)
                 {
                     string MessageBody = "One customer can't order more than 5 identical items.";
-                    string windowTitle = "Warning!";
+                    string windowTitle = "Information";
                     MessageBox.Show(MessageBody, windowTitle);
                     s.Quantity = 5;
                     s.Total = s.Quantity * p.Price;
