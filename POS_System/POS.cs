@@ -552,11 +552,11 @@ namespace POS_System
         }
         private void btn_enter(object sender, EventArgs e)
         {
-            button1.BackColor = Color.Red;
+            allorders.BackColor = Color.Red;
         }
         private void btn_leave(object sender, EventArgs e)
         {
-            button1.BackColor = Color.Maroon;
+            allorders.BackColor = Color.Maroon;
         }
     }
 }

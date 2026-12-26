@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(POS));
             food = new Button();
             beverage = new Button();
@@ -55,7 +55,7 @@
             toolTip2 = new ToolTip(components);
             save = new Button();
             edit = new Button();
-            button1 = new Button();
+            allorders = new Button();
             ((System.ComponentModel.ISupportInitialize)datag).BeginInit();
             ((System.ComponentModel.ISupportInitialize)saleBindingSource).BeginInit();
             SuspendLayout();
@@ -65,6 +65,8 @@
             food.BackColor = SystemColors.Highlight;
             food.BackgroundImageLayout = ImageLayout.None;
             food.Cursor = Cursors.Hand;
+            food.FlatAppearance.BorderSize = 0;
+            food.FlatStyle = FlatStyle.Flat;
             food.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             food.Location = new Point(12, 20);
             food.Name = "food";
@@ -78,6 +80,8 @@
             // 
             beverage.BackColor = SystemColors.Highlight;
             beverage.Cursor = Cursors.Hand;
+            beverage.FlatAppearance.BorderSize = 0;
+            beverage.FlatStyle = FlatStyle.Flat;
             beverage.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             beverage.Location = new Point(419, 20);
             beverage.Name = "beverage";
@@ -91,6 +95,8 @@
             // 
             soup.BackColor = SystemColors.Highlight;
             soup.Cursor = Cursors.Hand;
+            soup.FlatAppearance.BorderSize = 0;
+            soup.FlatStyle = FlatStyle.Flat;
             soup.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             soup.Location = new Point(12, 265);
             soup.Name = "soup";
@@ -104,6 +110,8 @@
             // 
             dessert.BackColor = SystemColors.Highlight;
             dessert.Cursor = Cursors.Hand;
+            dessert.FlatAppearance.BorderSize = 0;
+            dessert.FlatStyle = FlatStyle.Flat;
             dessert.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             dessert.Location = new Point(419, 265);
             dessert.Name = "dessert";
@@ -138,25 +146,25 @@
             datag.BackgroundColor = Color.MintCream;
             datag.BorderStyle = BorderStyle.Fixed3D;
             datag.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Bahnschrift Condensed", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            datag.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = SystemColors.Control;
+            dataGridViewCellStyle3.Font = new Font("Bahnschrift Condensed", 12F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            datag.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             datag.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             datag.Columns.AddRange(new DataGridViewColumn[] { quantityDataGridViewTextBoxColumn, orderedProductDataGridViewTextBoxColumn, totalDataGridViewTextBoxColumn });
             datag.DataSource = saleBindingSource;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = SystemColors.Window;
-            dataGridViewCellStyle2.Font = new Font("Bahnschrift Condensed", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            datag.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = SystemColors.Window;
+            dataGridViewCellStyle4.Font = new Font("Bahnschrift Condensed", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            datag.DefaultCellStyle = dataGridViewCellStyle4;
             datag.Location = new Point(820, 20);
             datag.Name = "datag";
             datag.ReadOnly = true;
@@ -198,6 +206,8 @@
             // 
             add.BackColor = Color.Maroon;
             add.Cursor = Cursors.Hand;
+            add.FlatAppearance.BorderSize = 0;
+            add.FlatStyle = FlatStyle.Flat;
             add.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             add.Location = new Point(820, 514);
             add.Name = "add";
@@ -213,6 +223,8 @@
             // 
             remove.BackColor = Color.Maroon;
             remove.Cursor = Cursors.Hand;
+            remove.FlatAppearance.BorderSize = 0;
+            remove.FlatStyle = FlatStyle.Flat;
             remove.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             remove.Location = new Point(1205, 514);
             remove.Name = "remove";
@@ -228,6 +240,8 @@
             // 
             cash.BackColor = Color.Maroon;
             cash.Cursor = Cursors.Hand;
+            cash.FlatAppearance.BorderSize = 0;
+            cash.FlatStyle = FlatStyle.Flat;
             cash.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             cash.Location = new Point(820, 652);
             cash.Name = "cash";
@@ -279,6 +293,8 @@
             // 
             card.BackColor = Color.Maroon;
             card.Cursor = Cursors.Hand;
+            card.FlatAppearance.BorderSize = 0;
+            card.FlatStyle = FlatStyle.Flat;
             card.Font = new Font("Bahnschrift Condensed", 16F, FontStyle.Regular, GraphicsUnit.Point, 162);
             card.Location = new Point(1205, 652);
             card.Name = "card";
@@ -328,6 +344,8 @@
             // save
             // 
             save.BackColor = Color.Yellow;
+            save.FlatAppearance.BorderSize = 0;
+            save.FlatStyle = FlatStyle.Flat;
             save.Font = new Font("Bahnschrift Condensed", 15F);
             save.Location = new Point(1205, 449);
             save.Name = "save";
@@ -340,6 +358,8 @@
             // edit
             // 
             edit.BackColor = Color.Yellow;
+            edit.FlatAppearance.BorderSize = 0;
+            edit.FlatStyle = FlatStyle.Flat;
             edit.Font = new Font("Bahnschrift Condensed", 15F);
             edit.Location = new Point(1389, 449);
             edit.Name = "edit";
@@ -349,20 +369,22 @@
             edit.UseVisualStyleBackColor = false;
             edit.Click += edit_Click;
             // 
-            // button1
+            // allorders
             // 
-            button1.BackColor = Color.Maroon;
-            button1.Cursor = Cursors.Hand;
-            button1.Font = new Font("Bahnschrift Condensed", 15F);
-            button1.Location = new Point(1205, 309);
-            button1.Name = "button1";
-            button1.Size = new Size(361, 120);
-            button1.TabIndex = 9;
-            button1.Text = "All Time Orders";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
-            button1.MouseEnter += btn_enter;
-            button1.MouseLeave += btn_leave;
+            allorders.BackColor = Color.Maroon;
+            allorders.Cursor = Cursors.Hand;
+            allorders.FlatAppearance.BorderSize = 0;
+            allorders.FlatStyle = FlatStyle.Flat;
+            allorders.Font = new Font("Bahnschrift Condensed", 15F);
+            allorders.Location = new Point(1205, 309);
+            allorders.Name = "allorders";
+            allorders.Size = new Size(361, 120);
+            allorders.TabIndex = 9;
+            allorders.Text = "All Time Orders";
+            allorders.UseVisualStyleBackColor = false;
+            allorders.Click += button1_Click;
+            allorders.MouseEnter += btn_enter;
+            allorders.MouseLeave += btn_leave;
             // 
             // POS
             // 
@@ -372,7 +394,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.None;
             ClientSize = new Size(1578, 844);
-            Controls.Add(button1);
+            Controls.Add(allorders);
             Controls.Add(edit);
             Controls.Add(save);
             Controls.Add(label1);
@@ -427,6 +449,6 @@
         private ToolTip toolTip2;
         private Button save;
         private Button edit;
-        private Button button1;
+        private Button allorders;
     }
 }
