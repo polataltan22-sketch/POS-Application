@@ -3,40 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\orderrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\orderrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\name.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\name.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\linetotal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\linetotal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\cash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\cash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\sale.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\sale.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|c:\\users\\polat altan\\documents\\github\\pos application\\pos_system\\pos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7C3E473F-1A89-5F74-11CD-66F96CEF0E9C}|POS_System\\POS_System.csproj|solutionrelative:pos_system\\pos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,140 +14,20 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Product.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Product.cs",
-              "RelativeDocumentMoniker": "POS_System\\Product.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Product.cs",
-              "RelativeToolTip": "POS_System\\Product.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T21:02:50.495Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Sale.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Sale.cs",
-              "RelativeDocumentMoniker": "POS_System\\Sale.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Sale.cs",
-              "RelativeToolTip": "POS_System\\Sale.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T21:08:48.67Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Cash.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Cash.cs",
-              "RelativeDocumentMoniker": "POS_System\\Cash.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Cash.cs",
-              "RelativeToolTip": "POS_System\\Cash.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T09:53:34.035Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "LineTotal.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\LineTotal.cs",
-              "RelativeDocumentMoniker": "POS_System\\LineTotal.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\LineTotal.cs",
-              "RelativeToolTip": "POS_System\\LineTotal.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T19:55:23.445Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Name.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Name.cs",
-              "RelativeDocumentMoniker": "POS_System\\Name.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\Name.cs",
-              "RelativeToolTip": "POS_System\\Name.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T09:57:30.525Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "OrderRepo.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\OrderRepo.cs",
-              "RelativeDocumentMoniker": "POS_System\\OrderRepo.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\OrderRepo.cs",
-              "RelativeToolTip": "POS_System\\OrderRepo.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T19:52:10.327Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "POS.cs",
               "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs",
               "RelativeDocumentMoniker": "POS_System\\POS.cs",
               "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs",
               "RelativeToolTip": "POS_System\\POS.cs",
-              "ViewState": "AgIAAGkBAAAAAAAAAAAMwHUBAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAAA4AAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T09:54:18.293Z",
-              "IsPinned": true,
+              "WhenOpened": "2026-12-26T16:00:33.917Z",
               "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "POS.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.Designer.cs",
-              "RelativeDocumentMoniker": "POS_System\\POS.Designer.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.Designer.cs",
-              "RelativeToolTip": "POS_System\\POS.Designer.cs",
-              "ViewState": "AgIAAKEAAAAAAAAAAAAAAFAAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T21:19:53.621Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "POS.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs",
-              "RelativeDocumentMoniker": "POS_System\\POS.cs",
-              "ToolTip": "C:\\Users\\Polat Altan\\Documents\\GitHub\\POS Application\\POS_System\\POS.cs [Design]",
-              "RelativeToolTip": "POS_System\\POS.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T19:01:08.431Z",
-              "IsPinned": true,
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             }
           ]

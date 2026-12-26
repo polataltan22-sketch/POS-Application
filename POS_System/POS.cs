@@ -21,42 +21,7 @@ namespace POS_System
             datag.MultiSelect = false;
             panel.FlowDirection = FlowDirection.LeftToRight;
 
-            products.Add(new Product { ID = 1, Category = "Food", Name = "Kebap", Price = 12.50m });
-            products.Add(new Product { ID = 2, Category = "Food", Name = "Hamburger", Price = 14.99m });
-            products.Add(new Product { ID = 3, Category = "Food", Name = "Borek", Price = 8.50m });
-            products.Add(new Product { ID = 4, Category = "Food", Name = "Meat & Rice", Price = 16.95m });
-            products.Add(new Product { ID = 5, Category = "Food", Name = "Pasta", Price = 14.50m });
-            products.Add(new Product { ID = 6, Category = "Food", Name = "Lahmacun", Price = 6.99m });
-            products.Add(new Product { ID = 7, Category = "Food", Name = "Pizza", Price = 15.99m });
-            products.Add(new Product { ID = 8, Category = "Food", Name = "Doner", Price = 11.50m });
-            products.Add(new Product { ID = 9, Category = "Food", Name = "Chicken Wrap", Price = 10.25m });
-            products.Add(new Product { ID = 10, Category = "Food", Name = "Meatballs", Price = 13.99m });
-
-
-            products.Add(new Product { ID = 11, Category = "Beverages", Name = "Coke", Price = 2.99m });
-            products.Add(new Product { ID = 12, Category = "Beverages", Name = "Water", Price = 1.50m });
-            products.Add(new Product { ID = 13, Category = "Beverages", Name = "Tea", Price = 2.50m });
-            products.Add(new Product { ID = 14, Category = "Beverages", Name = "Coffee", Price = 3.75m });
-            products.Add(new Product { ID = 15, Category = "Beverages", Name = "Juice", Price = 3.99m });
-
-
-            products.Add(new Product { ID = 16, Category = "Soup", Name = "Chicken noodle soup", Price = 6.50m });
-            products.Add(new Product { ID = 17, Category = "Soup", Name = "Tomato soup", Price = 5.99m });
-            products.Add(new Product { ID = 18, Category = "Soup", Name = "Minestrone", Price = 6.25m });
-            products.Add(new Product { ID = 19, Category = "Soup", Name = "Lentil soup", Price = 5.75m });
-            products.Add(new Product { ID = 20, Category = "Soup", Name = "French onion soup", Price = 8.95m });
-            products.Add(new Product { ID = 21, Category = "Soup", Name = "Clam chowder", Price = 9.25m });
-            products.Add(new Product { ID = 22, Category = "Soup", Name = "Butternut squash soup", Price = 7.25m });
-            products.Add(new Product { ID = 23, Category = "Soup", Name = "Cream of mushroom soup", Price = 6.95m });
-            products.Add(new Product { ID = 24, Category = "Soup", Name = "Miso soup", Price = 4.50m });
-            products.Add(new Product { ID = 25, Category = "Soup", Name = "Beef and barley soup", Price = 7.99m });
-
-
-            products.Add(new Product { ID = 26, Category = "Desserts", Name = "Chocolate brownies", Price = 6.99m });
-            products.Add(new Product { ID = 27, Category = "Desserts", Name = "Apple crisp", Price = 7.50m });
-            products.Add(new Product { ID = 28, Category = "Desserts", Name = "Mug cake", Price = 5.50m });
-            products.Add(new Product { ID = 29, Category = "Desserts", Name = "Cheesecake", Price = 8.99m });
-            products.Add(new Product { ID = 30, Category = "Desserts", Name = "Pudding", Price = 5.99m });
+            setProducts();
         }
         private void Data_Click(object sender, EventArgs e)
         {
@@ -418,6 +383,45 @@ namespace POS_System
             datag.DataSource = sale;
         }
 
+        public void setProducts()
+        {
+            products.Add(new Product { ID = 1, Category = "Food", Name = "Kebap", Price = 12.50m });
+            products.Add(new Product { ID = 2, Category = "Food", Name = "Hamburger", Price = 14.99m });
+            products.Add(new Product { ID = 3, Category = "Food", Name = "Borek", Price = 8.50m });
+            products.Add(new Product { ID = 4, Category = "Food", Name = "Meat & Rice", Price = 16.95m });
+            products.Add(new Product { ID = 5, Category = "Food", Name = "Pasta", Price = 14.50m });
+            products.Add(new Product { ID = 6, Category = "Food", Name = "Lahmacun", Price = 6.99m });
+            products.Add(new Product { ID = 7, Category = "Food", Name = "Pizza", Price = 15.99m });
+            products.Add(new Product { ID = 8, Category = "Food", Name = "Doner", Price = 11.50m });
+            products.Add(new Product { ID = 9, Category = "Food", Name = "Chicken Wrap", Price = 10.25m });
+            products.Add(new Product { ID = 10, Category = "Food", Name = "Meatballs", Price = 13.99m });
+
+
+            products.Add(new Product { ID = 11, Category = "Beverages", Name = "Coke", Price = 2.99m });
+            products.Add(new Product { ID = 12, Category = "Beverages", Name = "Water", Price = 1.50m });
+            products.Add(new Product { ID = 13, Category = "Beverages", Name = "Tea", Price = 2.50m });
+            products.Add(new Product { ID = 14, Category = "Beverages", Name = "Coffee", Price = 3.75m });
+            products.Add(new Product { ID = 15, Category = "Beverages", Name = "Juice", Price = 3.99m });
+
+
+            products.Add(new Product { ID = 16, Category = "Soup", Name = "Chicken noodle soup", Price = 6.50m });
+            products.Add(new Product { ID = 17, Category = "Soup", Name = "Tomato soup", Price = 5.99m });
+            products.Add(new Product { ID = 18, Category = "Soup", Name = "Minestrone", Price = 6.25m });
+            products.Add(new Product { ID = 19, Category = "Soup", Name = "Lentil soup", Price = 5.75m });
+            products.Add(new Product { ID = 20, Category = "Soup", Name = "French onion soup", Price = 8.95m });
+            products.Add(new Product { ID = 21, Category = "Soup", Name = "Clam chowder", Price = 9.25m });
+            products.Add(new Product { ID = 22, Category = "Soup", Name = "Butternut squash soup", Price = 7.25m });
+            products.Add(new Product { ID = 23, Category = "Soup", Name = "Cream of mushroom soup", Price = 6.95m });
+            products.Add(new Product { ID = 24, Category = "Soup", Name = "Miso soup", Price = 4.50m });
+            products.Add(new Product { ID = 25, Category = "Soup", Name = "Beef and barley soup", Price = 7.99m });
+
+
+            products.Add(new Product { ID = 26, Category = "Desserts", Name = "Chocolate brownies", Price = 6.99m });
+            products.Add(new Product { ID = 27, Category = "Desserts", Name = "Apple crisp", Price = 7.50m });
+            products.Add(new Product { ID = 28, Category = "Desserts", Name = "Mug cake", Price = 5.50m });
+            products.Add(new Product { ID = 29, Category = "Desserts", Name = "Cheesecake", Price = 8.99m });
+            products.Add(new Product { ID = 30, Category = "Desserts", Name = "Pudding", Price = 5.99m });
+        }
         private void foodCat()
         {
             foreach (Product p in products)
